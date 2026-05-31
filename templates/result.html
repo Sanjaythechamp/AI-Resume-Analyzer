@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Resume Result</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            background:#071739;
+            font-family:Arial;
+            color:white;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            padding-top:50px;
+        }
+
+        h1{
+            font-size:50px;
+        }
+
+        .score-box{
+            background:#00b894;
+            width:250px;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            font-size:30px;
+            margin-top:20px;
+        }
+
+        .section{
+            background:white;
+            color:black;
+            padding:20px;
+            margin-top:30px;
+            border-radius:10px;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+        }
+
+        li{
+            background:#dfe6e9;
+            margin:10px 0;
+            padding:10px;
+            border-radius:5px;
+        }
+
+
+        .score-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 30px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 35px;
+    font-weight: bold;
+
+    background: conic-gradient(
+       #00c853 0%,
+    #00c853 75%,
+    #d3d3d3 75%,
+    #d3d3d3 100%
+    );
+
+    color: white;
+}
+
+.score-value {
+    width: 140px;
+    height: 140px;
+    background: #071739;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+     
+
+        <h1 style="color: black;"a>AI Resume Analysis Result</h1>
+
+   <div class="score-circle"
+     style="background: conic-gradient(
+     #00c853 0deg,
+     #00c853 {{ score * 36 / 10 }}deg,
+     #d3d3d3 {{ score * 36 / 10 }}deg,
+     #d3d3d3 360deg);">
+
+    <div class="score-value">
+        {{score}}%
+    </div>
+
+</div>
+
+<h2>Resume Score</h2>
+
+        <div class="section">
+
+            <h2>Skills Found</h2>
+
+            <ul>
+
+                {% for skill in found_skills %}
+
+                    <li>{{skill}}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+          <p style="color: black;">{{suggestion}}</p>
+        </div>
+
+        <div class="section">
+
+            <h2>MISSING SKILLS</h2>
+
+            <ul>
+
+                {% for skill in missing_skills %}
+
+                    <li>{{skill}}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .main-container{
+      width:95%;
+      max-width:1400px;
+      background:#f1f1f1;
+      border-top-right-radius:80px;
+      padding:40px 60px 80px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Top Dark Corner */
+    .main-container::after{
+      content:"";
+      position:absolute;
+      top:0;
+      right:0;
+      width:120px;
+      height:120px;
+      background:#001b4d;
+      border-bottom-left-radius:80px;
+    }
+
+    /* Logo Section */
+    .logo-section{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:45px;
+      flex-wrap:wrap;
+      margin-bottom:90px;
+      color:#001b4d;
+    }
+
+    .logo-section span{
+      font-size:18px;
+      font-weight:500;
+    }
+
+    .logo{
+      font-size:34px;
+      font-weight:bold;
+      color:#001b4d;
+    }
+
+    .logo.small{
+      font-size:28px;
+    }
+
+    /* Content */
+    .content{
+      max-width:900px;
+      margin:auto;
+      text-align:left;
+      color:#002b6b;
+    }
+
+    .content h1{
+      text-align:center;
+      font-size:58px;
+      margin-bottom:40px;
+      font-family: Georgia, serif;
+      color:#002b6b;
+    }
+
+    .content p{
+      font-size:28px;
+      line-height:1.8;
+      margin-bottom:35px;
+      color:#002b6b;
+    }
+
+    .highlight{
+      color:#0047b3;
+      font-weight:bold;
+      text-decoration:underline;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+
+      .content h1{
+        font-size:38px;
+      }
+
+      .content p{
+        font-size:20px;
+      }
+
+      .logo{
+        font-size:24px;
+      }
+
+      .main-container{
+        padding:30px 25px 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+
+    <!-- Main Content -->
+    <div class="content">
+
+      <h1>Is Your Resume Ready for ATS.........</h1>
+
+      <p>
+        An applicant tracking system (ATS) is hiring software that many employers
+        use to screen resumes for skills, experience, and keywords that match
+        the job description.
+      </p>
+
+      <p>
+        If your resume isn’t optimized for ATS, it may be filtered out before a
+        recruiter ever sees it. Our ATS Resume Checker scans your resume and
+        provides actionable tips to boost your score.
+      </p>
+
+
+
+    </div>
+
+  </div>
+
+    </div>
+    
+
+</body>
+
+</html>
